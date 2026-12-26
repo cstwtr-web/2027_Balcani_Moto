@@ -701,14 +701,14 @@ button,input{font:inherit;color:inherit}
 .voci.piu{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 46px),#0000);mask-image:linear-gradient(90deg,#000 calc(100% - 46px),#0000)}
 #menu a:hover{background:var(--soft)}#menu a[aria-current]{background:var(--sea);color:#fff}
 /* giorno */
-.fascia{background:var(--sea);color:#fff;padding:20px max(5vw,16px) 18px}.fascia .hd{max-width:1240px;margin:auto}.corpo{padding:clamp(18px,3vw,36px) max(5vw,16px) clamp(32px,4.5vw,56px)}
+.fascia{background:#aed3e3;color:#0b2430;padding:20px max(5vw,16px) 18px}.fascia .hd{max-width:1240px;margin:auto}.corpo{padding:clamp(18px,3vw,36px) max(5vw,16px) clamp(32px,4.5vw,56px)}
 .day .in{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:26px 52px}
 .te{margin:0}.te img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;border-radius:6px}.te figcaption{font-size:13px;color:var(--mute);margin-top:4px}.nf .br{grid-column:1/-1}
 .maps{grid-column:1/-1}@media(max-width:600px){.maps{flex-wrap:nowrap}.maps .bt{flex:1 1 auto;justify-content:center;padding:8px 10px;font-size:16px;white-space:nowrap}}
 .pn{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}.pn a{padding:12px 16px;border-radius:6px;background:var(--soft);text-decoration:none;display:grid;align-content:center;min-height:64px}.pn a:hover b{text-decoration:underline;text-underline-offset:3px}.pn .su{grid-column:2;text-align:right}.pn small{color:var(--mute);font-size:14px}.pn b{font-weight:600;line-height:1.25}.bal [data-au]{display:none}
 .hd{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 30px;align-items:end}
-.hd .d{font-weight:600;font-size:18px;color:#d5e8ee}
-.nn{display:flex;flex-wrap:wrap;gap:8px 26px}.nn div{font-size:15px;color:#d5e8ee}.nn .n{display:block;font-size:30px;color:#fff}
+.hd .d{font-weight:600;font-size:18px;color:#24444f}
+.nn{display:flex;flex-wrap:wrap;gap:8px 26px}.nn div{font-size:15px;color:#24444f}.nn .n{display:block;font-size:30px;color:#0b2430}
 .pro{grid-column:1/-1}.pro svg{display:block;width:100%;height:190px}
 .st{list-style:none;margin:14px 0 0;padding:0}
 .st li{display:grid;grid-template-columns:58px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
@@ -779,7 +779,7 @@ input[type=number]{width:100%;height:44px;padding:0 10px;border:1px solid var(--
 <nav id="menu" aria-label="Sezioni"><a class="home" href="#top" aria-label="Home: inizio, mappa e tappe" aria-current="true"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v9.5h13V10M10 19.5v-5.5h4v5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="voci" id="voci"><a href="#itinerario">Itinerario</a><a href="#g0" aria-label="Mercoledì 2 giugno">Mer 2</a><a href="#g1" aria-label="Giovedì 3 giugno">Gio 3</a><a href="#g2" aria-label="Venerdì 4 giugno">Ven 4</a><a href="#g3" aria-label="Sabato 5 giugno">Sab 5</a><a href="#g4" aria-label="Domenica 6 giugno">Dom 6</a><a href="#g5" aria-label="Lunedì 7 giugno">Lun 7</a><a href="#navi">Traghetti</a><a href="#pratica">Documenti e strada</a><a href="#budget">Budget</a><a href="#fare">Cose da fare</a></div></nav>
 <header class="top" id="mappa">
 <div class="pan">
-<div><h1>Balcani in moto</h1><p style="margin-top:8px" id="intro">Da mercoledì 2 a lunedì 7 giugno 2027. Da Magenta a Magenta: due notti in nave, tre tra Dalmazia, Montenegro e Alpi albanesi. Sei persone, sei moto. Tocca una sosta per leggere la scheda. Revisione 13.</p></div>
+<div><h1>Balcani in moto</h1><p style="margin-top:8px" id="intro">Da mercoledì 2 a lunedì 7 giugno 2027. Da Magenta a Magenta: due notti in nave, tre tra Dalmazia, Montenegro e Alpi albanesi. Sei persone, sei moto. Tocca una sosta per leggere la scheda. Revisione 14.</p></div>
 <div class="tot" id="tot" aria-live="polite"></div>
 <div class="gg" id="gg"></div>
 </div>
@@ -960,7 +960,7 @@ let cur='',modo='';const INTRO=$('intro').textContent;
 // due letture della pagina: '' = da Magenta a Magenta, 'bal' = solo Balcani (senza trasferimenti)
 function leggi(m){modo=m;const b=m=='bal';
  $('tot').innerHTML=(b?[[f(kmB)+' km','in 4 giornate'],['19–22 ore','in sella'],[f(upB)+' m','di salita, circa']]:[[f(kmT)+' km','in tutto'],[f(kmB)+' km','nei Balcani'],['19–22 ore','in sella nei Balcani']]).map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
- $('intro').textContent=b?'Da giovedì 3 a domenica 6 giugno 2027. Solo la parte nei Balcani, da Spalato a Durazzo, tra Dalmazia, Montenegro e Alpi albanesi. Sei persone, sei moto. Tocca una sosta per leggere la scheda. Revisione 13.':INTRO;
+ $('intro').textContent=b?'Da giovedì 3 a domenica 6 giugno 2027. Solo la parte nei Balcani, da Spalato a Durazzo, tra Dalmazia, Montenegro e Alpi albanesi. Sei persone, sei moto. Tocca una sosta per leggere la scheda. Revisione 14.':INTRO;
  $('balcani').hidden=!b;document.body.classList.toggle('bal',b);D.forEach(d=>{if(!d.au)return;const x=$(d.id);if(x)x.hidden=b;const n=document.querySelector(`#menu a[href="#${d.id}"]`);if(n)n.hidden=b;const q=document.querySelector(`#gg [data-k=${d.id}]`);if(q)q.classList.toggle('via',b)});
  if(b)spaccato()}
 function sel(id,go){cur=id;const dd=D.find(x=>x.id==id);if(!dd&&modo!=id)leggi(id);else if(dd&&dd.au&&modo)leggi('');poi.clearLayers();alt.clearLayers();
