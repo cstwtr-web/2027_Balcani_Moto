@@ -696,9 +696,6 @@ button,input{font:inherit;color:inherit}
 .nota{font-size:14px;color:var(--mute)}
 nav{display:flex;gap:4px;overflow-x:auto;padding:6px max(5vw - 12px,4px);border-bottom:1px solid var(--line)}
 nav a{flex:none;padding:10px 12px;text-decoration:none;font-weight:500}nav a:hover{text-decoration:underline}
-/* decisioni */
-.dec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:26px}
-.dec>div{border-top:4px solid var(--red);padding-top:14px}.dec p{margin-top:8px}
 /* giorno */
 .day{border-top:1px solid var(--line)}
 .day .in{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px 52px}
@@ -719,8 +716,14 @@ nav a{flex:none;padding:10px 12px;text-decoration:none;font-weight:500}nav a:hov
 #tor{position:absolute;left:50%;top:16px;transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:16px;min-height:68px;width:max-content;max-width:calc(100% - 24px);padding:10px 30px 10px 22px;border:3px solid #fff;border-radius:8px;background:#d3280f;color:#fff;text-align:left;cursor:pointer;box-shadow:0 4px 18px #0009;animation:arr .45s ease-out}
 #tor svg{flex:none}#tor b{display:block;font:700 26px/1.1 "Barlow Condensed","Arial Narrow",sans-serif}#tor small{display:block;font-size:15px;line-height:1.3;margin-top:2px}#tor:hover{background:#b3200a}
 @keyframes arr{from{opacity:0;transform:translate(-50%,-18px)}}
-@media(prefers-reduced-motion:reduce){#tor{animation:none}}@media(max-width:600px){.tot{justify-content:space-between;gap:10px}.tot b{font-size:28px;white-space:nowrap}#tor{width:calc(100% - 24px);top:12px}}
-#tor[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){#tor{animation:none}}@media(max-width:600px){.tot{justify-content:space-between;gap:10px}.tot b{font-size:28px;white-space:nowrap}#tor{left:auto;right:10px;top:10px;transform:none;animation:none;min-height:44px;gap:8px;padding:6px 14px 6px 10px;border-width:2px}#tor svg{width:20px;height:20px}#tor b{font-size:19px}#tor b i,#tor small{display:none}}
+#tor[hidden]{display:none}#tor b i{font-style:normal}
+#men{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:8px;min-height:48px;padding:8px 16px 8px 12px;border:2px solid #fff;border-radius:24px;background:#0b2430;color:#fff;font:700 20px/1 "Barlow Condensed","Arial Narrow",sans-serif;cursor:pointer;box-shadow:0 3px 12px #0007}#men:hover{background:var(--sea)}
+.cap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1.35fr);gap:12px 40px;border-top:4px solid var(--red);padding:16px 0 26px;margin-top:22px}.cap+.cap{margin-top:0}.cap>div>p{margin-top:6px;color:var(--mute)}.cap h3{font-size:28px}
+.pc h4{margin:0;font-size:17px;font-weight:600}.pc ul,.giu ol{margin:6px 0 0;padding:0;list-style:none}.pc li{position:relative;padding:5px 0 5px 24px;line-height:1.45}.pc li::before{content:"+";position:absolute;left:0;top:1px;font-weight:600;font-size:21px;line-height:1.5}.pc.no li::before{content:"−";color:var(--red)}.pc.no h4{color:var(--red)}
+.giu{background:var(--soft);padding:22px;display:grid;gap:10px}.giu ol{list-style:decimal;padding-left:22px;max-width:68ch}.giu li{padding:4px 0}
+.br{grid-column:1/-1;background:var(--soft);padding:18px 22px}.br h3{margin-bottom:6px}.br dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 32px;margin:14px 0 0}.br dt{font-weight:600;color:var(--red)}.br dd{margin:2px 0 0;line-height:1.45}
+@media(max-width:900px){.cap,.br dl{grid-template-columns:minmax(0,1fr)}}@media(max-width:600px){.br{padding:16px}.giu{padding:18px 16px}}
 .st details{grid-column:2}.st li.ap{padding:0;display:block}
 .st summary{display:grid;grid-template-columns:58px 1fr 28px;gap:12px;padding:10px 0;cursor:pointer;list-style:none;align-items:center}.st summary::-webkit-details-marker{display:none}
 .st summary time{align-self:start}.st summary:hover b{text-decoration:underline;text-underline-offset:3px}
@@ -757,30 +760,33 @@ input[type=number]{width:100%;height:44px;padding:0 10px;border:1px solid var(--
 .ck{columns:2;column-gap:48px;margin-top:20px}.ck label{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line);break-inside:avoid;cursor:pointer}
 .ck input{width:22px;height:22px;flex:none;accent-color:var(--red);margin-top:2px}.ck input:checked+span{text-decoration:line-through;color:var(--mute)}
 .fo{font-size:15px;columns:2;column-gap:40px;padding-left:18px;margin:16px 0 0}.fo li{margin-bottom:6px;break-inside:avoid}
-@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}#map{min-height:0;height:62vh}.day .in,.sh,.bu{grid-template-columns:minmax(0,1fr)}.dec,.lg{grid-template-columns:minmax(0,1fr);gap:22px}.ck,.fo{columns:1}}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}#map{min-height:0;height:62vh}.day .in,.sh,.bu{grid-template-columns:minmax(0,1fr)}.lg{grid-template-columns:minmax(0,1fr);gap:22px}.ck,.fo{columns:1}}
 </style></head><body>
 <header class="top" id="mappa">
 <div class="pan">
-<div><h1>Balcani in moto</h1><p style="margin-top:8px" id="intro">Da mercoledì 2 a lunedì 7 giugno 2027. Da Magenta a Magenta: due notti in nave, tre tra Dalmazia, Montenegro e Alpi albanesi. Sei persone, sei moto. Tocca una sosta per leggere la scheda. Revisione 10.</p></div>
+<div><h1>Balcani in moto</h1><p style="margin-top:8px" id="intro">Da mercoledì 2 a lunedì 7 giugno 2027. Da Magenta a Magenta: due notti in nave, tre tra Dalmazia, Montenegro e Alpi albanesi. Sei persone, sei moto. Tocca una sosta per leggere la scheda. Revisione 11.</p></div>
 <div class="tot" id="tot" aria-live="polite"></div>
 <div class="gg" id="gg"></div>
 </div>
-<div class="mw"><div id="map" role="region" aria-label="Mappa del percorso"></div><button id="tor" hidden><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M10 5 4 11l6 6M4 11h10a6 6 0 0 1 6 6v2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Ritorna alla tappa</b><small></small></span></button></div>
+<div class="mw"><div id="map" role="region" aria-label="Mappa del percorso"></div><button id="tor" hidden><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M10 5 4 11l6 6M4 11h10a6 6 0 0 1 6 6v2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Ritorna<i> alla tappa</i></b><small></small></span></button></div>
 </header>
-<nav aria-label="Sezioni"><a href="#decidere">Da decidere</a><a href="#g0">Mercoledì</a><a href="#g1">Giovedì</a><a href="#g2">Venerdì</a><a href="#g3">Sabato</a><a href="#g4">Domenica</a><a href="#g5">Lunedì</a><a href="#navi">Traghetti</a><a href="#pratica">Documenti e strada</a><a href="#budget">Budget</a><a href="#fare">Cose da fare</a></nav>
+<nav id="menu" aria-label="Sezioni"><a href="#itinerario">Itinerario</a><a href="#g0">Mercoledì</a><a href="#g1">Giovedì</a><a href="#g2">Venerdì</a><a href="#g3">Sabato</a><a href="#g4">Domenica</a><a href="#g5">Lunedì</a><a href="#navi">Traghetti</a><a href="#pratica">Documenti e strada</a><a href="#budget">Budget</a><a href="#fare">Cose da fare</a></nav>
 
 <section class="band" id="balcani" hidden><div class="in"><h2>Il giro nei Balcani, da Spalato a Durazzo</h2>
 <p style="margin-top:10px">Quattro giornate, dal mare ai 1.907 metri del Durmitor e di nuovo al mare. Questo è il profilo di tutto il percorso, una giornata dopo l’altra. Toccane una per vederla sulla mappa.</p>
 <div class="spa"><svg id="spa" role="img" aria-label="Profilo altimetrico da Spalato a Durazzo"></svg></div>
 <div class="qu" id="qu"></div></div></section>
 
-<section class="band" id="decidere"><div class="in"><h2>Le date funzionano, e la domenica resta comoda</h2>
-<p style="margin-top:12px">Il 2 giugno 2027 è mercoledì, giorno di nave per Spalato, e la domenica è di solito giorno di nave da Durazzo. Essendo festa il 2, servono solo tre giorni di ferie: giovedì, venerdì e lunedì.</p>
-<div class="dec">
-<div><h3>Dormire: da soli o in due per camera?</h3><p>Ognuno ha il suo letto. Una camera a testa è possibile se prendiamo tutta la casa: Villa Stanovic Vlaho, i bungalow Holiday e l’Hotel Kelmendi hanno sei camere o unità ciascuno, quindi conviene chiedere presto. Altrimenti si sta in due per camera, a letti separati. Chiedete sempre: quanti letti separati, una notte sola, posto sicuro per sei moto e cena.</p></div>
-<div><h3>Sabato si passa dal canyon della Tara</h3><p>Durmitor, canyon e passo di Trešnjevik in un giorno solo: 252 km, 16 in meno che da Bijelo Polje e con lo stesso tempo di guida. Se il tempo è brutto, Bijelo Polje resta come variante più scorrevole.</p></div>
-<div><h3>Domenica non si corre</h3><p>Restano 198 km. Se la nave parte alle 19 c’è tempo per un pranzo vero. Se fosse alle 17 basta partire alle 8 e accorciare la sosta.</p></div>
-</div></div></section>
+<section class="band" id="itinerario"><div class="in"><h2>Itinerario: perché l’abbiamo pensato così</h2>
+<p style="margin-top:12px">Le scelte fatte finora, capitolo per capitolo, con i buoni motivi e i punti deboli.</p>
+<div class="cap"><div><h3>Date</h3><p>Si parte mercoledì 2 giugno e si torna lunedì 7.</p></div><div class="pc"><h4>Pro</h4><ul><li>Il 2 è festa: bastano tre giorni di ferie, cioè giovedì, venerdì e lunedì.</li><li>I giorni coincidono con le navi: mercoledì per Spalato, domenica da Durazzo.</li><li>Giornate lunghe, e prima della folla di luglio e agosto.</li></ul></div><div class="pc no"><h4>Contro</h4><ul><li>L’orario della nave di domenica 6 non è ancora pubblicato.</li><li>Chi perde quella nave aspetta: di norma la successiva parte mercoledì.</li><li>Il passo di Sedlo riapre a fine maggio: nel 2026 il 21, solo due settimane di margine.</li></ul></div></div>
+<div class="cap"><div><h3>Percorso</h3><p>Dal mare di Dalmazia alle montagne del Montenegro e dell’Albania, poi di nuovo al mare.</p></div><div class="pc"><h4>Pro</h4><ul><li>In quattro giorni cambia tutto: costa, Bocche di Cattaro, Durmitor, canyon della Tara, Alpi albanesi.</li><li>Il canyon e il Trešnjevik sono più belli di Bijelo Polje e la strada è 16 km più corta.</li><li>Ogni giornata nei Balcani ha almeno una variante, spesso per accorciare o evitare il brutto tempo.</li></ul></div><div class="pc no"><h4>Contro</h4><ul><li>Metà dei chilometri, 925 su 1.843, sono il trasferimento in autostrada fino ad Ancona e ritorno.</li><li>Il passo di Sedlo e la frontiera di Grnčar sono passaggi obbligati: se uno chiude, il giro si allunga.</li><li>Si guida più di quanto si visiti: Ragusa ha solo un pomeriggio.</li></ul></div></div>
+<div class="cap"><div><h3>Tappe</h3><p>Quattro giornate nei Balcani tra 198 e 252 km, per 18–22 ore in sella.</p></div><div class="pc"><h4>Pro</h4><ul><li>Sono equilibrate: nessuna supera le 6 ore e mezza in sella.</li><li>La difficoltà cresce per gradi: costa il giovedì, tornanti il venerdì, alta montagna il sabato.</li><li>La domenica è la più corta, con margine prima della nave.</li></ul></div><div class="pc no"><h4>Contro</h4><ul><li>Sabato è pesante: dieci ore e mezza dalla partenza all’arrivo, con due passi e una frontiera.</li><li>Non c’è un giorno di riposo né uno di scorta per pioggia o guasti.</li><li>In sei, ogni sosta dura più del previsto.</li></ul></div></div>
+<div class="cap"><div><h3>Soluzioni adottate</h3><p>Due notti in nave, tre a terra: Ragusa Vecchia, Plužine e Lepushë.</p></div><div class="pc"><h4>Pro</h4><ul><li>Le navi viaggiano di notte: si risparmiano strada e due notti d’albergo.</li><li>Dormire a Plužine mette il Durmitor di prima mattina, con strada vuota e meno rischio di temporali.</li><li>Dormire a Lepushë toglie la frontiera dalla domenica.</li><li>Un letto a testa per tutti, in tre posti dal voto 8 in su.</li></ul></div><div class="pc no"><h4>Contro</h4><ul><li>Una camera a testa si ottiene solo prendendo tutta la struttura: bisogna scrivere presto.</li><li>A Lepushë i posti sono pochi e spesso si paga in contanti.</li><li>Dopo due notti in cabina il riposo può non bastare: lunedì restano 463 km.</li></ul></div></div>
+<div class="giu"><h3>In sintesi</h3><p>Il giro sta in piedi: usa bene i giorni di ferie, cambia paesaggio ogni giorno e tiene le tappe dure lontane dalla nave. Il suo limite è che ha poco margine. Tre cose possono cambiarlo:</p>
+<ol><li><b>La nave di domenica.</b> Se parte alle 17 invece che alle 19 si salta il pranzo lungo, ma il giro regge.</li><li><b>Il tempo di sabato.</b> Con la pioggia si passa da Bijelo Polje oppure ci si ferma a Plav.</li><li><b>I letti a Lepushë.</b> Se non c’è posto per sei, si scende a Tamarë, 22 km più a valle.</li></ol>
+<p>Quello che resta da fare è tutto in <a href="#fare">Cose da fare</a>.</p></div>
+</div></section>
 
 <main id="days"></main>
 
@@ -811,6 +817,8 @@ input[type=number]{width:100%;height:44px;padding:0 10px;border:1px solid var(--
 
 <section class="band" style="border-top:1px solid var(--line)"><div class="in"><h2>Da dove vengono i dati</h2><p style="margin-top:10px">Ricerca del 25 e 26 dicembre 2026. Percorsi e chilometri sono calcolati sulla rete stradale reale (Overture Maps, dati OpenStreetMap), le quote su dati altimetrici pubblici. Le ore in sella sono una mia stima prudente, senza soste: le vostre schermate di Google Maps danno, in auto, 3h57 per la litoranea di giovedì, 4h33 venerdì, 4h29 sabato fino a Plav e 3h48 da Plav a Durazzo. Prezzi e voti degli alberghi sono quelli letti online, non verificati per le vostre date. Alcune foto sono state trovate in rete senza autore o licenza: vanno bene per l’uso tra voi, da sostituire prima di mettere la pagina su internet.</p>
 <ul class="fo" id="fo"></ul></div></section>
+
+<button id="men" hidden aria-label="Torna al menù"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Menù</button>
 
 <script>/* @preserve
  * Leaflet 1.9.4, a JS library for interactive maps. https://leafletjs.com
@@ -937,7 +945,7 @@ let cur='',modo='';const INTRO=$('intro').textContent;
 // due letture della pagina: '' = da Magenta a Magenta, 'bal' = solo Balcani (senza trasferimenti)
 function leggi(m){modo=m;const b=m=='bal';
  $('tot').innerHTML=(b?[[f(kmB)+' km','in 4 giornate'],['18–22 ore','in sella'],[f(upB)+' m','di salita, circa']]:[[f(kmT)+' km','in tutto'],[f(kmB)+' km','nei Balcani'],['18–22 ore','in sella nei Balcani']]).map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
- $('intro').textContent=b?'Da giovedì 3 a domenica 6 giugno 2027. Solo la parte nei Balcani, da Spalato a Durazzo, tra Dalmazia, Montenegro e Alpi albanesi. Sei persone, sei moto. Tocca una sosta per leggere la scheda. Revisione 10.':INTRO;
+ $('intro').textContent=b?'Da giovedì 3 a domenica 6 giugno 2027. Solo la parte nei Balcani, da Spalato a Durazzo, tra Dalmazia, Montenegro e Alpi albanesi. Sei persone, sei moto. Tocca una sosta per leggere la scheda. Revisione 11.':INTRO;
  $('balcani').hidden=!b;D.forEach(d=>{if(!d.au)return;const x=$(d.id);if(x)x.hidden=b;const n=document.querySelector(`nav a[href="#${d.id}"]`);if(n)n.hidden=b;const q=document.querySelector(`#gg [data-k=${d.id}]`);if(q)q.classList.toggle('via',b)});
  if(b)spaccato()}
 function sel(id,go){cur=id;const dd=D.find(x=>x.id==id);if(!dd&&modo!=id)leggi(id);else if(dd&&dd.au&&modo)leggi('');poi.clearLayers();alt.clearLayers();
@@ -981,22 +989,28 @@ const cerca=d=>{const [l,p,a,i,o,g]=CE[d.id],q=encodeURIComponent(l+', '+p);
  ['Airbnb','case intere',`https://www.airbnb.it/s/${a}/homes?checkin=${i}&checkout=${o}&adults=6&room_types%5B%5D=Entire%20home%2Fapt`]
  ].map(x=>`<a href="${x[2]}" target="_blank" rel="noopener"><b>${x[0]}</b><span>${x[1]}</span></a>`).join('')+`</div><p class="nota" style="font-size:14px">Booking si apre per sei persone in tre camere, Airbnb per sei in una casa intera, notte ${g}. Per una camera a testa basta mettere sei camere su Booking. Se le date sono ancora troppo lontane, il sito può chiedere di reinserirle.</p>`};
 const alb=h=>`<div${h[5]?' class="mia"':''}>${h[5]?'<small>Il mio consiglio</small>':''}<div class="r"><a href="${h[4]||gs(h[0])}" target="_blank" rel="noopener">${h[0]}</a><span>${h[1]}</span></div><p>${h[2]}</p><span class="pr">${h[3]}</span></div>`;
+// la tappa in breve: com'è da guidare, a cosa fare attenzione, un consiglio
+const BR={"g0": ["Autostrada dall’inizio alla fine: facile, ma lunga.", "Traffico della festa verso la riviera, soprattutto sull’A14.", "Il margine sulla nave serve per il traffico: la Panoramica del San Bartolo solo se a Cattolica siete in orario."], "g1": ["Facile e panoramica: curve ampie sul mare, buona per prendere il ritmo del gruppo.", "Pullman, accessi alle spiagge e controlli di velocità. Vento laterale sul ponte di Sabbioncello.", "Se la nave arriva tardi, accorciate la sosta a Spalato o a Stagno, non la riviera di Macarsca."], "g2": ["Varia: costa lenta, tornanti stretti sopra Cattaro, poi altopiano quasi deserto.", "Pullman nei tornanti, animali e ghiaia verso Čevo. Dopo Nikšić i servizi sono pochi.", "Partite puntuali, per anticipare la coda in frontiera e la folla di Cattaro. Pieno e contanti a Nikšić."], "g3": ["La più impegnativa e la più bella: due passi, strade strette e 3.000 metri di salita.", "Temporali nel pomeriggio, sassi sull’asfalto e forse un tratto sterrato dopo la frontiera, da passare entro il tardo pomeriggio.", "Decidete a Plav, verso le 15: se siete in ritardo o piove, fermatevi lì."], "g4": ["Montagna al mattino, con curve molto strette ma asfalto buono. Da Scutari è pianura.", "Distributori rari fino a Scutari, poi traffico disordinato.", "Il pranzo dipende dalla nave: con la partenza alle 19 c’è tempo, alle 17 si va diretti al porto."], "g5": ["Autostrada, 463 km, dopo una notte in cabina.", "Stanchezza e colpi di sonno. Tangenziale Ovest lenta nel tardo pomeriggio.", "Una sosta ogni ora e mezza circa, dandosi il cambio in testa al gruppo."]};
 $('days').innerHTML=D.map(d=>{const r=R[d.id];return `<section class="band day" id="${d.id}"><div class="in">
 <div class="hd"><div><div class="d">${d.g}</div><h2>${d.t}</h2></div><div class="nn"><div><span class="n">${r.km} km</span>distanza</div><div><span class="n">${d.h}</span>in sella</div>${d.au?'':`<div><span class="n">${f(r.up)} m</span>di salita, circa</div>`}</div></div>
+<div class="br"><h3>La tappa in breve</h3><p>${d.tx}</p><dl>${['Da guidare','Attenzione','Consiglio'].map((t,i)=>`<div><dt>${t}</dt><dd>${BR[d.id][i]}</dd></div>`).join('')}</dl></div>
 ${d.au?'':`<div class="pro"><svg data-k="${d.id}" role="img" aria-label="Profilo altimetrico ${d.t}, quota massima circa ${f(r.max)} metri"></svg></div>`}
-<div><p>${d.tx}</p><ol class="st">${d.s.map((s,i)=>{const x=(S[d.id]||{})[i],h=`<time>${s[0]}</time><div><b>${s[1]}</b><br><span>${s[2]}</span></div>`;return x?`<li class="ap"><details id="${d.id}-${i}" data-d="${d.id}" data-i="${i}"><summary>${h}</summary><div class="sch">${foto(d.id+'-'+i,s[1])}<p>${x[0]}</p><p><b>In moto.</b> ${x[1]}</p><button class="lk" data-pt="${d.id},${i}" style="justify-self:start">Vedi il punto sulla mappa</button></div></details></li>`:`<li>${h}</li>`}).join('')}</ol>
+<div><ol class="st" style="margin-top:0">${d.s.map((s,i)=>{const x=(S[d.id]||{})[i],h=`<time>${s[0]}</time><div><b>${s[1]}</b><br><span>${s[2]}</span></div>`;return x?`<li class="ap"><details id="${d.id}-${i}" data-d="${d.id}" data-i="${i}"><summary>${h}</summary><div class="sch">${foto(d.id+'-'+i,s[1])}<p>${x[0]}</p><p><b>In moto.</b> ${x[1]}</p><button class="lk" data-pt="${d.id},${i}" style="justify-self:start">Vedi il punto sulla mappa</button></div></details></li>`:`<li>${h}</li>`}).join('')}</ol>
 ${d.v.length?`<div class="va"><h3>Varianti</h3><p class="in-alt">In alternativa al percorso qui sopra</p>${d.v.map(v=>{const x=R[v[0]].km-r.km;return `<div><b>${v[1]}</b>, ${R[v[0]].km} km (${x>0?'+':'−'}${Math.abs(x)})<p>${v[2]}</p><button class="lk" data-var="${d.id},${v[0]}">Confronta sulla mappa</button>${v[3]?'<ol class="st">'+v[3].map((s,i)=>{const x=S[v[0]][i];return `<li class="ap"><details id="${v[0]}-${i}"><summary><b>${s[0]}</b></summary><div class="sch">${foto(v[0]+'-'+i,s[0])}<p>${x[0]}</p><p><b>In moto.</b> ${x[1]}</p><button class="lk" data-pv="${d.id},${v[0]},${s[1]},${s[2]}" style="justify-self:start">Vedi il punto sulla mappa</button></div></details></li>`}).join('')+'</ol>':''}</div>`}).join('')}</div>`:''}</div>
 <div class="col"><div class="rw"><button class="bt p" data-map="${d.id}">Vedi sulla mappa</button><a class="bt" href="${d.m}" target="_blank" rel="noopener">Apri in Google Maps</a></div>
 <div class="ho"><h3>${d.hl}</h3>${d.gr?cerca(d):''}${d.gr?'<h4>Ognuno nel suo letto</h4>'+d.gr.map(alb).join('')+'<h4>Altre possibilità</h4>':''}${d.ho.length?d.ho.map(alb).join('')+'<p class="nota" style="font-size:14px">Prezzi in dollari come pubblicati: medie o tariffe fuori stagione, a camera per due se non è scritto altro. A giugno possono salire. Disponibilità non verificata.</p>':`<div><p>${d.no||'Cabina sulla nave per Ancona, con arrivo lunedì in tarda mattinata.'}</p></div>`}</div></div>
 </div></section>`}).join('');
 // tasto di ritorno: ricorda il pulsante premuto e la sua altezza sullo schermo
 let da=null;
-const segna=(el,n)=>{da=[el,el.getBoundingClientRect().top];$('tor').querySelector('small').textContent=n.split(' (')[0];$('tor').hidden=false};
+const segna=(el,n)=>{da=[el,el.getBoundingClientRect().top];$('tor').querySelector('small').textContent=n.split(' (')[0];$('tor').setAttribute('aria-label','Ritorna alla tappa: '+n);$('tor').hidden=false};
 const via=()=>{da=null;$('tor').hidden=true};
 $('tor').addEventListener('click',()=>{const [el,y]=da,t=el.closest('details');if(t)t.open=true;via();scrollBy({top:el.getBoundingClientRect().top-y,behavior:'instant'});el.focus({preventScroll:true})});
 // se si torna indietro scorrendo, il tasto sparisce da solo
 new IntersectionObserver(a=>{if(!a[0].isIntersecting&&da&&da[2])via();else if(a[0].isIntersecting&&da)da[2]=1}).observe($('map'));
 const ap=(id,i)=>{via();const x=$(id+'-'+i);x.open=true;x.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+// tasto Menù: compare quando il menù è uscito in alto dallo schermo
+new IntersectionObserver(a=>{const e=a[a.length-1];$('men').hidden=e.isIntersecting||e.boundingClientRect.top>0}).observe($('menu'));
+$('men').addEventListener('click',()=>{$('menu').scrollIntoView({block:'start',behavior:'instant'});$('menu').querySelector('a').focus({preventScroll:true})});
 // una scheda aperta alla volta per giorno: accende il punto sul profilo e sulla mappa
 $('days').addEventListener('toggle',e=>{const t=e.target,id=t.dataset.d,i=+t.dataset.i;if(!id)return;
  if(t.open){att[id]=i;document.querySelectorAll(`details[data-d=${id}][open]`).forEach(x=>{if(x!==t)x.open=false})}else if(att[id]===i)delete att[id];
@@ -1032,7 +1046,7 @@ fill(bv);calc();
 $('bl').addEventListener('input',()=>{calc();mem.set('budget',Object.fromEntries(B.map(b=>[b[0],$('b-'+b[0]).value])))});
 $('rs').addEventListener('click',()=>{fill({});calc();mem.set('budget',{})});
 // ---- lista
-const C=[['date','Verificare con Adria Ferries la nave di domenica 6 giugno e il suo orario'],['nave1','Prenotare Ancona–Spalato del 2 giugno, con sei posti in cabina e sei moto'],['nave2','Prenotare Durazzo–Ancona del 6 giugno'],['cavtat','Scegliere e prenotare Ragusa Vecchia per il 3 giugno: è la notte più cara, e molti appartamenti possono chiedere più di una notte'],['pluz','Prenotare Plužine per il 4 giugno'],['lep','Prenotare Lepushë per il 5 giugno, chiedendo sei letti separati'],['camere','Decidere tra una camera a testa e due per camera a letti separati'],['cv','Chiedere la carta verde e controllare MNE, AL e BIH'],['doc','Controllare le scadenze di documenti e patente'],['ass','Attivare assistenza stradale all’estero con rimpatrio'],['gomme','Tagliando, gomme e pastiglie entro metà maggio'],['mappe','Scaricare le mappe offline e la traccia GPX'],['sedlo','Una settimana prima: verificare che il passo di Sedlo sia aperto'],['grn','Una settimana prima: verificare gli orari della frontiera di Grnčar']];
+const C=[['date','Verificare con Adria Ferries la nave di domenica 6 giugno e il suo orario'],['nave1','Prenotare Ancona–Spalato del 2 giugno, con sei posti in cabina e sei moto'],['nave2','Prenotare Durazzo–Ancona del 6 giugno'],['cavtat','Scegliere e prenotare Ragusa Vecchia per il 3 giugno: è la notte più cara, e molti appartamenti possono chiedere più di una notte'],['pluz','Prenotare Plužine per il 4 giugno'],['lep','Prenotare Lepushë per il 5 giugno, chiedendo sei letti separati'],['camere','Decidere tra una camera a testa e due per camera a letti separati'],['chiedi','A ogni struttura chiedere: letti separati, una sola notte, posto sicuro per sei moto e cena'],['cv','Chiedere la carta verde e controllare MNE, AL e BIH'],['doc','Controllare le scadenze di documenti e patente'],['ass','Attivare assistenza stradale all’estero con rimpatrio'],['gomme','Tagliando, gomme e pastiglie entro metà maggio'],['mappe','Scaricare le mappe offline e la traccia GPX'],['sedlo','Una settimana prima: verificare che il passo di Sedlo sia aperto'],['grn','Una settimana prima: verificare gli orari della frontiera di Grnčar']];
 const cv=mem.get('fare');
 $('ck').innerHTML=C.map(c=>`<label><input type="checkbox" id="c-${c[0]}"${cv[c[0]]?' checked':''}><span>${c[1]}</span></label>`).join('');
 $('ck').addEventListener('change',e=>{cv[e.target.id.slice(2)]=e.target.checked;mem.set('fare',cv)});
