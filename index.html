@@ -667,7 +667,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 	}
 </style>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#071c27);--ink:light-dark(#0b2430,#e8f2f5);--mute:light-dark(#48616d,#a5bdc7);--line:light-dark(#c9d8de,#24424f);--soft:light-dark(#e6f1f4,#0e2b39);--sea:#0b4a63;--red:light-dark(#d3280f,#ff6a4d)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#071c27);--ink:light-dark(#0b2430,#e8f2f5);--mute:light-dark(#48616d,#a5bdc7);--line:light-dark(#c9d8de,#24424f);--soft:light-dark(#e6f1f4,#0e2b39);--sea:#aed3e3;--red:light-dark(#d3280f,#ff6a4d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:50px}
@@ -679,13 +679,13 @@ button,input{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .band{padding:clamp(32px,4.5vw,64px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
 /* testata */
-.top{display:grid;grid-template-columns:minmax(330px,410px) minmax(0,1fr);background:var(--sea);color:#fff}
+.top{display:grid;grid-template-columns:minmax(330px,410px) minmax(0,1fr);background:var(--sea);color:#0b2430}
 .pan{padding:28px 24px 24px;display:flex;flex-direction:column;gap:18px}
-.pan p{color:#d5e8ee}
-.tot{display:flex;gap:22px}.tot b{display:block;white-space:nowrap;font:700 34px/1 "Barlow Condensed","Arial Narrow",sans-serif}.tot span{font-size:14px;color:#d5e8ee}
+.pan p{color:#24444f}
+.tot{display:flex;gap:22px}.tot b{display:block;white-space:nowrap;font:700 34px/1 "Barlow Condensed","Arial Narrow",sans-serif}.tot span{font-size:14px;color:#24444f}
 .gg{display:grid;gap:0;margin-top:auto}
-.gg button{display:grid;grid-template-columns:62px 1fr auto;gap:10px;align-items:center;text-align:left;background:none;border:0;border-top:1px solid #ffffff38;padding:8px;min-height:48px;color:#fff;cursor:pointer}
-.gg button:hover{background:#ffffff14}.gg button[aria-pressed=true]{background:#fff;color:#0b2430}
+.gg button{display:grid;grid-template-columns:62px 1fr auto;gap:10px;align-items:center;text-align:left;background:none;border:0;border-top:1px solid #0b243033;padding:8px;min-height:48px;color:#0b2430;cursor:pointer}
+.gg button:hover{background:#ffffff55}.gg button[aria-pressed=true]{background:#fff;box-shadow:inset 5px 0 #d3280f}
 .gg small{font-size:14px;opacity:.85}.gg b{font-weight:600}
 #map{min-height:640px;height:100%;background:#4e9cb5;z-index:0}
 .leaflet-container{font:500 14px/1.35 Barlow,system-ui,sans-serif}
@@ -699,9 +699,9 @@ button,input{font:inherit;color:inherit}
 #menu .home{flex:none;width:54px;justify-content:center;border-right:1px solid var(--line)}
 .voci{position:relative;flex:1;display:flex;gap:2px;overflow-x:auto;padding:5px 26px 5px 6px;scrollbar-width:none}.voci::-webkit-scrollbar{display:none}.voci a{flex:none;padding:0 11px;border-radius:6px}
 .voci.piu{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 46px),#0000);mask-image:linear-gradient(90deg,#000 calc(100% - 46px),#0000)}
-#menu a:hover{background:var(--soft)}#menu a[aria-current]{background:var(--sea);color:#fff}
+#menu a:hover{background:var(--soft)}#menu a[aria-current]{background:var(--sea);color:#0b2430;font-weight:600}
 /* giorno */
-.fascia{background:#aed3e3;color:#0b2430;padding:20px max(5vw,16px) 18px}.fascia .hd{max-width:1240px;margin:auto}.corpo{padding:clamp(18px,3vw,36px) max(5vw,16px) clamp(32px,4.5vw,56px)}
+.fascia{background:var(--sea);color:#0b2430;padding:20px max(5vw,16px) 18px}.fascia .hd{max-width:1240px;margin:auto}.corpo{padding:clamp(18px,3vw,36px) max(5vw,16px) clamp(32px,4.5vw,56px)}
 .day .in{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:26px 52px}
 .te{margin:0}.te img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;border-radius:6px}.te figcaption{font-size:13px;color:var(--mute);margin-top:4px}.nf .br{grid-column:1/-1}
 .maps{grid-column:1/-1}@media(max-width:600px){.maps{flex-wrap:nowrap}.maps .bt{flex:1 1 auto;justify-content:center;padding:8px 10px;font-size:16px;white-space:nowrap}}
@@ -761,9 +761,9 @@ button,input{font:inherit;color:inherit}
 .rw{display:flex;flex-wrap:wrap;gap:10px}
 .lk{background:none;border:0;padding:6px 0;min-height:44px;text-decoration:underline;text-underline-offset:3px;font-weight:600;cursor:pointer}
 /* navi */
-.sea{background:var(--sea);color:#fff}.sea .nota,.sea p{color:#d5e8ee}
+.sea{background:var(--sea);color:#0b2430}.sea .nota,.sea p{color:#24444f}
 .sh{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:26px}
-.sh h3{margin-bottom:10px}.sh .big{font:700 30px/1.15 "Barlow Condensed","Arial Narrow",sans-serif;color:#fff;margin-bottom:8px}
+.sh h3{margin-bottom:10px}.sh .big{font:700 30px/1.15 "Barlow Condensed","Arial Narrow",sans-serif;color:#0b2430;margin-bottom:8px}
 .lg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 40px;margin-top:26px}.lg p{margin-top:6px}
 /* budget */
 .bu{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px 52px;margin-top:22px}
@@ -810,7 +810,7 @@ input[type=number]{width:100%;height:44px;padding:0 10px;border:1px solid var(--
 <div><h3>Andata, Ancona–Spalato</h3><p class="big">Mercoledì 2 giugno, 19:30. Arrivo giovedì alle 7:00</p><p>SNAV, partenze lunedì, mercoledì e venerdì dal 12 aprile al 30 luglio 2027, secondo l’agenzia Ellade Viaggi. Da confermare su snav.it. SNAV promuove il 20% di sconto per chi prenota presto.</p><p style="margin-top:10px">In alternativa Jadrolinija: nell’orario più recente che ho trovato, 2025-2026, a inizio giugno parte negli stessi giorni alle 19:45. Quello del 2027 non l’ho trovato.</p></div>
 <div><h3>Ritorno, Durazzo–Ancona</h3><p class="big">Domenica 6 giugno, probabilmente 19:00. Arrivo lunedì verso le 11:30</p><p>Adria Ferries. Da Durazzo parte di norma mercoledì, venerdì e domenica, con circa 16 ore e mezza di traversata. L’orario di giugno 2027 non l’ho trovato: la domenica era alle 19 nel listino 2025, mentre a gennaio 2027 è alle 17 oppure alle 19.</p><p style="margin-top:10px">Il check-in chiude un’ora prima. Meglio essere in porto tre ore prima.</p></div>
 </div>
-<div style="margin-top:34px;border-top:1px solid #ffffff55;padding-top:20px"><h3>Se si perde la nave: Durazzo–Bari</h3><p style="margin-top:8px">Nel listino 2025 di Adria Ferries, in questa stagione c’è una nave ogni sera alle 22:00, con arrivo a Bari alle 8:00. Sulla stessa linea ci sono anche Ventouris e GNV. Chi perde quella delle 19 per Ancona può quindi provare la sera stessa, se ci sono posti, oppure il lunedì sera.</p><p style="margin-top:10px">Serve un biglietto nuovo e da Bari a Magenta sono circa 890 km, contro i 463 da Ancona: una giornata intera di autostrada, oppure due tappe. Gli orari 2027 sono da confermare.</p></div>
+<div style="margin-top:34px;border-top:1px solid #0b243044;padding-top:20px"><h3>Se si perde la nave: Durazzo–Bari</h3><p style="margin-top:8px">Nel listino 2025 di Adria Ferries, in questa stagione c’è una nave ogni sera alle 22:00, con arrivo a Bari alle 8:00. Sulla stessa linea ci sono anche Ventouris e GNV. Chi perde quella delle 19 per Ancona può quindi provare la sera stessa, se ci sono posti, oppure il lunedì sera.</p><p style="margin-top:10px">Serve un biglietto nuovo e da Bari a Magenta sono circa 890 km, contro i 463 da Ancona: una giornata intera di autostrada, oppure due tappe. Gli orari 2027 sono da confermare.</p></div>
 </div></section>
 
 <section class="band" id="pratica"><div class="in"><h2>Documenti, frontiere e strada</h2>
