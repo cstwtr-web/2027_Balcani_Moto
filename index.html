@@ -700,7 +700,10 @@ button,input{font:inherit;color:inherit}
 #map{min-height:640px;height:100%;background:#4e9cb5;z-index:0}
 #map .leaflet-bar a{width:46px;height:46px;line-height:46px;font-size:26px}#map .leaflet-popup-content a{display:inline-block;padding:10px 0;font-weight:600}#map .leaflet-popup-close-button{width:44px;height:44px;line-height:44px;font-size:24px}#map .leaflet-popup-content{padding-right:26px}
 .dl{align-self:flex-start;display:flex;align-items:center;min-height:46px;padding:6px 16px;border:2px solid #0b2430;border-radius:6px;font-weight:600;text-decoration:none}.dl:hover{background:#ffffff66}
-.ins{background:light-dark(#fdeadf,#46271c);padding:clamp(22px,3vw,36px) max(5vw,16px)}.ins ol{margin:12px 0 16px;padding-left:24px;max-width:90ch}.ins li{padding:5px 0;line-height:1.4}.ins li b{font-weight:600}#chiudi{flex:none;align-self:stretch;min-width:70px;padding:0 10px;border:0;border-left:1px solid #0b243022;background:#fdeadf;color:#0b2430;font:600 15px/1.15 Barlow,sans-serif;cursor:pointer}#chiudi[hidden]{display:none}#chiudi:hover{background:#fbdcc9}@media(min-width:901px){.pan h1{font-size:33px;white-space:nowrap}}.prem{padding:0 0 20px;max-width:75ch}.prem p{margin:0 0 10px;line-height:1.5}.prem table{border-collapse:collapse;width:100%;margin:0 0 12px;font-size:16px}.prem th,.prem td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--line);line-height:1.35}.prem th{font-weight:600}.ca summary h3{margin:0}
+.ins{background:light-dark(#fdeadf,#46271c);padding:clamp(22px,3vw,36px) max(5vw,16px)}.ins ol{margin:12px 0 16px;padding-left:24px;max-width:90ch}.ins li{padding:5px 0;line-height:1.4}.ins li b{font-weight:600}#chiudi{flex:none;align-self:stretch;min-width:70px;padding:0 10px;border:0;border-left:1px solid #0b243022;background:#fdeadf;color:#0b2430;font:600 15px/1.15 Barlow,sans-serif;cursor:pointer}#chiudi[hidden]{display:none}#chiudi:hover,.dop:hover{background:#fbdcc9}.dop{display:none;flex:none;align-items:center;gap:7px;min-height:48px;margin:0 12px 0 auto;padding:0 12px 0 10px;border:0;border-radius:8px;background:#fdeadf;color:#0b2430;font:600 16px/1 Barlow,sans-serif;cursor:pointer}details[open]>summary>.dop{display:flex}.dop svg{color:#d3280f}
+.st details[open]>summary{grid-template-columns:58px 1fr auto 28px}.va .st details[open]>summary{grid-template-columns:1fr auto 28px}
+@media(max-width:600px){.st details[open]>summary{grid-template-columns:58px 1fr 28px}.st details[open]>summary::after{grid-column:3;grid-row:1}.st details[open]>summary>.dop{grid-column:2/4;grid-row:2;justify-self:end;margin-right:0}.va .st details[open]>summary{grid-template-columns:1fr auto 28px}.va .st details[open]>summary::after,.va .st details[open]>summary>.dop{grid-column:auto;grid-row:auto}.va .st details[open]>summary>.dop{margin-right:12px}}
+@media(min-width:901px){.pan h1{font-size:33px;white-space:nowrap}}.prem{padding:0 0 20px;max-width:75ch}.prem p{margin:0 0 10px;line-height:1.5}.prem table{border-collapse:collapse;width:100%;margin:0 0 12px;font-size:16px}.prem th,.prem td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--line);line-height:1.35}.prem th{font-weight:600}.ca summary h3{margin:0}
 .leaflet-container{font:500 14px/1.35 Barlow,system-ui,sans-serif}
 .lb{background:#fff;color:#0b2430;border:0;border-radius:3px;padding:1px 7px;font-weight:600;font-size:14px;box-shadow:0 1px 3px #0006;white-space:nowrap}.lb::before{display:none}
 .lb.no{background:#0b2430;color:#fff;font-size:15px}
@@ -858,7 +861,7 @@ input[type=number]{width:100%;height:44px;padding:0 10px;border:1px solid var(--
 
 <section class="band" id="fare" style="border-top:1px solid var(--line)"><div class="in"><h2>Cose da fare</h2><p style="margin:10px 0 14px">Un promemoria: prima le scelte insieme, poi le prenotazioni, quando sarà tutto deciso.</p><div class="ck" id="ck"></div></div></section>
 
-<section class="band" style="border-top:1px solid var(--line)"><div class="in"><h2>Da dove vengono i dati</h2><p style="margin-top:10px">Ricerca del 25 e 26 dicembre 2026. Chilometri da Overture Maps e OpenStreetMap, quote da dati altimetrici pubblici: possono esserci piccole differenze. Le ore in sella sono una stima prudente, senza soste: Google Maps dà, in auto, 3h57 per la litoranea di giovedì, 4h33 venerdì, 4h29 sabato fino a Plav e 3h48 da Plav a Durazzo. Prezzi e voti degli alberghi sono quelli letti online, non verificati per queste date. Alcune foto sono state trovate in rete senza autore o licenza: sono solo per uso privato. Revisione 16.</p>
+<section class="band" style="border-top:1px solid var(--line)"><div class="in"><h2>Da dove vengono i dati</h2><p style="margin-top:10px">Ricerca del 25 e 26 dicembre 2026. Chilometri da Overture Maps e OpenStreetMap, quote da dati altimetrici pubblici: possono esserci piccole differenze. Le ore in sella sono una stima prudente, senza soste: Google Maps dà, in auto, 3h57 per la litoranea di giovedì, 4h33 venerdì, 4h29 sabato fino a Plav e 3h48 da Plav a Durazzo. Prezzi e voti degli alberghi sono quelli letti online, non verificati per queste date. Alcune foto sono state trovate in rete senza autore o licenza: sono solo per uso privato. Revisione 17.</p>
 <ul class="fo" id="fo"></ul></div></section>
 
 <script>/* @preserve
@@ -1064,12 +1067,14 @@ function dove(){let x=HO;VA.forEach(a=>{const t=$(a.hash.slice(1));if(!t.hidden&
 // chiude tutte le sezioni aperte e lascia fermo il punto in cui si sta leggendo
 const CH=$('chiudi'),aperte=()=>[...document.querySelectorAll('details[open]')];
 document.addEventListener('toggle',()=>{CH.hidden=!aperte().length},true);
-CH.addEventListener('click',()=>{const M=66,ra=x=>x.getBoundingClientRect(),A=aperte(),V=x=>x.offsetParent;
+const chiudi=da=>{const M=66,ra=x=>x.getBoundingClientRect(),A=aperte(),V=x=>x.offsetParent;
  const sotto=A.find(x=>V(x)&&!x.parentElement.closest('details')&&ra(x).top<M&&ra(x).bottom>M);
- const el=sotto?sotto.querySelector('summary'):[...document.querySelectorAll('h2,h3,p,li,summary,.bt,.pro,.pn')].find(x=>V(x)&&!x.closest('details>:not(summary)')&&ra(x).top>=M);
+ const el=da||(sotto?sotto.querySelector('summary'):[...document.querySelectorAll('h2,h3,p,li,summary,.bt,.pro,.pn')].find(x=>V(x)&&!x.closest('details>:not(summary)')&&ra(x).top>=M));
  const y=el&&Math.max(ra(el).top,M+4),de=document.documentElement;de.style.overflowAnchor='none';
  A.forEach(x=>x.open=false);CH.hidden=true;if(el)scrollBy({top:ra(el).top-y,behavior:'instant'});
- setTimeout(()=>{de.style.overflowAnchor=''},300);if(sotto)el.focus({preventScroll:true})});
+ setTimeout(()=>{de.style.overflowAnchor=''},300);if(da||sotto)el.focus({preventScroll:true})};
+CH.addEventListener('click',()=>chiudi());
+document.querySelectorAll('summary').forEach(m=>{const b=document.createElement('button');b.type='button';b.className='dop';b.setAttribute('aria-label','Chiudi tutte le sezioni aperte');b.title='Chiudi tutto';b.innerHTML='<svg viewBox="0 0 20 22" width="20" height="22" aria-hidden="true"><path d="M3 11l7-7 7 7M3 19l7-7 7 7" fill="none" stroke="currentColor" stroke-width="3"/></svg>tutto';b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();chiudi(m)});m.append(b)});
 let rich=0;addEventListener('scroll',()=>{if(!rich)rich=requestAnimationFrame(()=>{rich=0;dove()})},{passive:true});
 voci.addEventListener('scroll',sfuma,{passive:true});new ResizeObserver(()=>{sfuma();dove()}).observe(voci);
 // una scheda aperta alla volta per giorno: accende il punto sul profilo e sulla mappa
