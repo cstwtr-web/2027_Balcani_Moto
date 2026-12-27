@@ -836,7 +836,7 @@ input[type=number]{width:100%;height:44px;padding:0 10px;border:1px solid var(--
 
 <main id="days"></main>
 
-<section class="ins" id="insieme"><div class="in"><details class="arg" open><summary><div><h2>Da decidere insieme</h2></div></summary><div class="dn"><ol><li><b>Il percorso e le tappe.</b> È una proposta: va trovata la soluzione che va bene per tutti.</li>
+<section class="ins" id="insieme"><div class="in"><details class="arg"><summary><div><h2>Da decidere insieme</h2></div></summary><div class="dn"><ol><li><b>Il percorso e le tappe.</b> È una proposta: va trovata la soluzione che va bene per tutti.</li>
 <li><b>Il periodo.</b> Va stabilito in base agli impegni di ciascuno e ai giorni delle navi, che non partono tutti i giorni.</li>
 <li><b>La nave del ritorno.</b> Se parte alle 17 e non alle 19, si può dormire a Lepushë invece che a Gusinje.</li>
 <li><b>Le camere.</b> Singole o in due, si vedrà di volta in volta secondo la disponibilità. Gli alloggi indicati sono idee da verificare. Per una camera a testa si stimano almeno 80–&#8288;100&nbsp;€ in più a persona, in totale.</li>
@@ -884,7 +884,7 @@ input[type=number]{width:100%;height:44px;padding:0 10px;border:1px solid var(--
 
 <section class="tema" id="fare"><div class="in"><details class="arg"><summary><div><h2>Promemoria per dopo la scelta</h2><p>Prenotazioni e controlli, quando sarà tutto deciso.</p></div></summary><div class="dn"><p style="margin:10px 0 14px">Prima le scelte insieme, poi le prenotazioni, quando sarà tutto deciso. Le spunte restano solo su questo telefono o computer: gli altri non le vedono.</p><div class="ck" id="ck"></div></div></details></div></section>
 
-<section class="tema" id="fonti"><div class="in"><details class="arg"><summary><div><h2>Da dove vengono i dati</h2><p>Fonti, foto e numero di revisione.</p></div></summary><div class="dn"><p style="margin-top:10px">Ricerca del 25 e 26 dicembre 2026. Chilometri da Overture Maps e OpenStreetMap, quote da dati altimetrici pubblici: possono esserci piccole differenze. Le ore in sella sono una stima prudente, senza soste: Google Maps dà, in auto, 3h57 per la litoranea di giovedì, 4h33 venerdì, 4h29 sabato fino a Plav e 3h48 da Plav a Durazzo. Prezzi e voti degli alberghi sono quelli letti online, non verificati per queste date. Alcune foto sono state trovate in rete senza autore o licenza: sono solo per uso privato. Revisione 19.</p>
+<section class="tema" id="fonti"><div class="in"><details class="arg"><summary><div><h2>Da dove vengono i dati</h2><p>Fonti, foto e numero di revisione.</p></div></summary><div class="dn"><p style="margin-top:10px">Ricerca del 25 e 26 dicembre 2026. Chilometri da Overture Maps e OpenStreetMap, quote da dati altimetrici pubblici: possono esserci piccole differenze. Le ore in sella sono una stima prudente, senza soste: Google Maps dà, in auto, 3h57 per la litoranea di giovedì, 4h33 venerdì, 4h29 sabato fino a Plav e 3h48 da Plav a Durazzo. Prezzi e voti degli alberghi sono quelli letti online, non verificati per queste date. Alcune foto sono state trovate in rete senza autore o licenza: sono solo per uso privato. Revisione 20.</p>
 <ul class="fo" id="fo"></ul></div></details></div></section>
 
 </div>
@@ -1068,8 +1068,8 @@ const B3={"g0": ["Autostrada: facile, ma lunga.", "Traffico della festa sull’A
 const TE={g1:['g1-2','La baia di Macarsca, sotto il Biokovo'],g2:['g2-1','Perasto, sulle Bocche di Cattaro'],g3:['g3-1','Il passo di Sedlo, nel Durmitor'],g4:['g4-2','Lepushë, nelle Alpi albanesi']};
 const testa=id=>{const t=TE[id],v=t&&F[t[0]];return v?`<figure class="te"><img src="${v[0]}" width="900" height="600" alt="${t[1]}"><figcaption>${t[1]}. Foto: <a href="${v[3]}" target="_blank" rel="noopener">${v[1]}</a>, ${v[2]}</figcaption></figure>`:''};
 const VOCI3=['Da guidare','Attenzione','Un’idea'];
-// prova: orari e soste partono aperti; con false partono chiusi
-const ORARI_APERTI=true;
+// con true "Orari e soste" parte aperto
+const ORARI_APERTI=false;
 $('days').innerHTML=D.map((d,k)=>{const r=R[d.id],pr=D[k-1],su=D[k+1];return `<section class="day${TE[d.id]?'':' nf'}" id="${d.id}"><header class="fascia"><div class="hd"><div><div class="d">${d.g}</div><h2>${d.t}</h2></div><div class="nn"><div><span class="n">${r.km} km</span>distanza</div><div><span class="n">${d.h}</span>in sella</div>${d.au?'':`<div><span class="n">${f(r.up)} m</span>di salita, circa</div>`}</div></div></header><div class="corpo"><div class="in">
 ${testa(d.id)}<div class="br"><h3>La tappa in breve</h3><dl>${VOCI3.map((t,i)=>`<div class="p${i}"><dt>${t}</dt><dd>${B3[d.id][i]}</dd></div>`).join('')}</dl><details class="piu-t"><summary>Leggi di più</summary><p>${d.tx}</p>${VOCI3.map((t,i)=>`<p><b>${t}.</b> ${BR[d.id][i]}</p>`).join('')}</details></div>
 <div class="rw maps"><button class="bt p" data-map="${d.id}">Vedi sulla mappa</button><a class="bt" href="${d.m}" target="_blank" rel="noopener">Apri in Google Maps</a></div>
@@ -1089,7 +1089,7 @@ const ap=(id,i)=>{via();const x=$(id+'-'+i);apri(x);x.scrollIntoView({block:'nea
 // menù fisso: evidenzia il capitolo sotto la barra e lo porta in vista
 const voci=$('voci'),VA=[...voci.querySelectorAll('a')],HO=document.querySelector('#menu .home');let qui=HO;
 const sfuma=()=>voci.classList.toggle('piu',voci.scrollLeft+voci.clientWidth<voci.scrollWidth-4);
-function dove(){let x=HO;VA.forEach(a=>{const t=$(a.hash.slice(1));if(!t.hidden&&t.getBoundingClientRect().top<=138)x=a});
+function dove(){let x=HO;VA.forEach(a=>{const t=$(a.hash.slice(1));if(!t.hidden&&t.getBoundingClientRect().top<=90)x=a});
  if(x===qui)return;qui.removeAttribute('aria-current');x.setAttribute('aria-current','true');qui=x;voci.scrollTo({left:x===HO?0:x.offsetLeft-(voci.clientWidth-x.offsetWidth)/2,behavior:'instant'})}
 // aprire e chiudere: il titolo toccato resta fermo, anche se la pagina si accorcia
 const M=58,ALT=60,ra=x=>x.getBoundingClientRect(),fuori=x=>x.parentElement.closest('details');
