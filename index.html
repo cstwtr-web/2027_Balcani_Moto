@@ -714,6 +714,8 @@ details[open]>summary :is(h2,h3,b){display:-webkit-box;-webkit-line-clamp:2;-web
 details[open]>summary p,.st details[open]>summary :is(span,br){display:none}.st details[open]>summary time{align-self:center}
 .st details[open]>summary{grid-template-columns:48px 1fr auto 28px}.va .st details[open]>summary{grid-template-columns:1fr auto 28px}
 .sot{color:var(--ink);font-weight:500}
+.pn.pn a{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:72px}.pn.pn a:not(.su){justify-content:flex-start}.pn.pn small,.pn.pn b{display:block}.pn.pn i{flex:none;width:12px;height:12px;border:solid currentColor;border-width:3px 3px 0 0;transform:rotate(45deg)}.pn.pn a:not(.su) i{transform:rotate(-135deg)}.pn.pn .su{background:var(--sea);color:#0b2430;text-align:left}.pn.pn .su small{color:#15323d}.pn.pn span{min-width:0}@media(max-width:600px){.pn.pn a{gap:10px;padding:10px}}
+#indietro{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:25;display:flex;align-items:center;gap:14px;width:max-content;max-width:calc(100% - 32px);min-height:54px;padding:8px 22px 8px 20px;border:2px solid #fff;border-radius:8px;background:#0b2430;color:#fff;font-weight:600;line-height:1.2;text-align:left;cursor:pointer;box-shadow:0 4px 16px #0007}#indietro::before{content:"";flex:none;width:11px;height:11px;border:solid;border-width:0 0 3px 3px;transform:rotate(45deg)}#indietro:hover{background:#15323d}
 /* capitoli: carattere stretto e riga spessa. Sottocapitoli: carattere normale, rientro, righe sottili e linea azzurra */
 .arg,.tema:first-child .arg{border-top:3px solid var(--ink)}.arg>summary :is(h2,h3),.arg[open]>summary :is(h2,h3){font-size:27px;line-height:1.05}.arg>summary p{margin-top:3px;color:var(--mute);font-size:16px;line-height:1.35}
 .dop{display:none!important}.arg[open]>summary>.dop{display:flex!important}
@@ -884,12 +886,13 @@ input[type=number]{width:100%;height:44px;padding:0 10px;border:1px solid var(--
 
 <section class="tema" id="fare"><div class="in"><details class="arg"><summary><div><h2>Promemoria per dopo la scelta</h2><p>Prenotazioni e controlli, quando sarà tutto deciso.</p></div></summary><div class="dn"><p style="margin:10px 0 14px">Prima le scelte insieme, poi le prenotazioni, quando sarà tutto deciso. Le spunte restano solo su questo telefono o computer: gli altri non le vedono.</p><div class="ck" id="ck"></div></div></details></div></section>
 
-<section class="tema" id="fonti"><div class="in"><details class="arg"><summary><div><h2>Da dove vengono i dati</h2><p>Fonti, foto e numero di revisione.</p></div></summary><div class="dn"><p style="margin-top:10px">Ricerca del 25 e 26 dicembre 2026. Chilometri da Overture Maps e OpenStreetMap, quote da dati altimetrici pubblici: possono esserci piccole differenze. Le ore in sella sono una stima prudente, senza soste: Google Maps dà, in auto, 3h57 per la litoranea di giovedì, 4h33 venerdì, 4h29 sabato fino a Plav e 3h48 da Plav a Durazzo. Prezzi e voti degli alberghi sono quelli letti online, non verificati per queste date. Alcune foto sono state trovate in rete senza autore o licenza: sono solo per uso privato. Revisione 20.</p>
+<section class="tema" id="fonti"><div class="in"><details class="arg"><summary><div><h2>Da dove vengono i dati</h2><p>Fonti, foto e numero di revisione.</p></div></summary><div class="dn"><p style="margin-top:10px">Ricerca del 25 e 26 dicembre 2026. Chilometri da Overture Maps e OpenStreetMap, quote da dati altimetrici pubblici: possono esserci piccole differenze. Le ore in sella sono una stima prudente, senza soste: Google Maps dà, in auto, 3h57 per la litoranea di giovedì, 4h33 venerdì, 4h29 sabato fino a Plav e 3h48 da Plav a Durazzo. Prezzi e voti degli alberghi sono quelli letti online, non verificati per queste date. Alcune foto sono state trovate in rete senza autore o licenza: sono solo per uso privato. Revisione 21.</p>
 <ul class="fo" id="fo"></ul></div></details></div></section>
 
 </div>
 
 
+<button id="indietro" type="button" hidden></button>
 <script>/* @preserve
  * Leaflet 1.9.4, a JS library for interactive maps. https://leafletjs.com
  * (c) 2010-2023 Vladimir Agafonkin, (c) 2010-2011 CloudMade
@@ -1076,16 +1079,16 @@ ${testa(d.id)}<div class="br"><h3>La tappa in breve</h3><dl>${VOCI3.map((t,i)=>`
 <div class="sx"><details class="arg or"${ORARI_APERTI?' open':''}><summary><h3>Orari e soste</h3></summary><div class="dn">${d.au?'':`<div class="pro"><svg data-k="${d.id}" role="img" aria-label="Profilo altimetrico ${d.t}, quota massima circa ${f(r.max)} metri"></svg></div>`}<ol class="st" style="margin-top:0">${d.s.map((s,i)=>{const x=(S[d.id]||{})[i],h=`<time>${s[0]}</time><div><b>${s[1]}</b><br><span>${s[2]}</span></div>`;return x?`<li class="ap"><details id="${d.id}-${i}" data-d="${d.id}" data-i="${i}"><summary>${h}</summary><div class="sch"><p class="sot">${s[2]}</p>${foto(d.id+'-'+i,s[1])}<p>${x[0]}</p><p><b>In moto.</b> ${x[1]}</p><button class="lk" data-pt="${d.id},${i}" style="justify-self:start">Vedi il punto sulla mappa</button></div></details></li>`:`<li>${h}</li>`}).join('')}</ol>
 </div></details>${d.v.length?`<details class="arg"><summary><div><h3>${d.v.length>1?'Varianti':'Variante'}</h3><p>${d.v.length>1?(d.v.length==2?'Due':'Tre')+' strade possibili':d.v[0][1]}</p></div></summary><div class="dn va"><p class="in-alt">Altre strade possibili al posto di quella qui sopra</p>${d.v.map(v=>{const x=R[v[0]].km-r.km;return `<div><b>${v[1]}</b>, ${R[v[0]].km} km (${x>0?'+':'−'}${Math.abs(x)})<p>${v[2]}</p><button class="lk" data-var="${d.id},${v[0]}">Confronta sulla mappa</button>${v[3]?'<ol class="st">'+v[3].map((s,i)=>{const x=S[v[0]][i];return `<li class="ap"><details id="${v[0]}-${i}"><summary><b>${s[0]}</b></summary><div class="sch">${foto(v[0]+'-'+i,s[0])}<p>${x[0]}</p><p><b>In moto.</b> ${x[1]}</p><button class="lk" data-pv="${d.id},${v[0]},${s[1]},${s[2]}" style="justify-self:start">Vedi il punto sulla mappa</button></div></details></li>`}).join('')+'</ol>':''}</div>`}).join('')}</div></details>`:''}</div>
 <div class="col">${d.gr?`<details class="arg"><summary><div><h3>Dove si potrebbe dormire</h3><p>${d.hl.replace('Dormire a','A')}</p></div></summary><div class="dn ho">${cerca(d)}<details class="sug"><summary>Alcune idee da verificare</summary>${altri(d)}<h4>Ognuno nel suo letto</h4>${d.gr.map(alb).join('')}<h4>Altre possibilità</h4>${d.ho.map(alb).join('')}${d.ex?`<h4>${d.ex[0]}</h4>`+d.ex[1].map(alb).join(''):''}<p class="nota">Prezzi in dollari come pubblicati: medie o tariffe fuori stagione, a camera per due se non è scritto altro. A giugno possono salire. Disponibilità da verificare.</p></details></div></details>`:`<div class="ho no"><h3>${d.hl}</h3><p>${d.no||'Cabina sulla nave per Ancona, con arrivo lunedì in tarda mattinata.'}</p></div>`}</div>
-<nav class="pn" aria-label="Altre tappe">${pr?`<a href="#${pr.id}"${pr.au?' data-au':''}><small>Tappa precedente</small><b>${pr.t}</b></a>`:''}${su?`<a class="su" href="#${su.id}"${su.au?' data-au':''}><small>Tappa successiva</small><b>${su.t}</b></a>`:''}</nav>
+<nav class="pn" aria-label="Altre tappe">${pr?`<a href="#${pr.id}"${pr.au?' data-au':''}><i aria-hidden="true"></i><span><small>Tappa precedente</small><b>${pr.t}</b></span></a>`:''}${su?`<a class="su" href="#${su.id}"${su.au?' data-au':''}><span><small>Tappa successiva</small><b>${su.t}</b></span><i aria-hidden="true"></i></a>`:`<a class="su" href="#insieme"><span><small>Dopo le tappe</small><b>Da decidere insieme</b></span><i aria-hidden="true"></i></a>`}</nav>
 </div></div></section>`}).join('');
 // tasto di ritorno: ricorda il pulsante premuto e la sua altezza sullo schermo
 let da=null;
-const segna=(el,n)=>{da=[el,el.getBoundingClientRect().top];$('tor').querySelector('small').textContent=n.split(' (')[0];$('tor').setAttribute('aria-label','Ritorna alla tappa: '+n);$('tor').hidden=false};
+const segna=(el,n)=>{nascondi();registra({el,y:el.getBoundingClientRect().top,sy:scrollY,fuoco:el});da=[el,el.getBoundingClientRect().top];$('tor').querySelector('small').textContent=n.split(' (')[0];$('tor').setAttribute('aria-label','Ritorna alla tappa: '+n);$('tor').hidden=false};
 const via=()=>{da=null;$('tor').hidden=true};
-$('tor').addEventListener('click',()=>{const [el,y]=da,t=el.closest('details');if(t)apri(t);via();scrollBy({top:el.getBoundingClientRect().top-y,behavior:'instant'});el.focus({preventScroll:true})});
+$('tor').addEventListener('click',()=>indietro());
 // se si torna indietro scorrendo, il tasto sparisce da solo
 new IntersectionObserver(a=>{if(!a[0].isIntersecting&&da&&da[2])via();else if(a[0].isIntersecting&&da)da[2]=1}).observe($('map'));
-const ap=(id,i)=>{via();const x=$(id+'-'+i);apri(x);x.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+const ap=(id,i,salto)=>{const x=$(id+'-'+i);if(salto){nascondi();registra({el:$('map'),y:ra($('map')).top,sy:scrollY});mostra($(id),'Torna alla mappa')}via();apri(x);x.scrollIntoView({block:'nearest',behavior:salto||matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})};
 // menù fisso: evidenzia il capitolo sotto la barra e lo porta in vista
 const voci=$('voci'),VA=[...voci.querySelectorAll('a')],HO=document.querySelector('#menu .home');let qui=HO;
 const sfuma=()=>voci.classList.toggle('piu',voci.scrollLeft+voci.clientWidth<voci.scrollWidth-4);
@@ -1100,15 +1103,35 @@ document.querySelectorAll('summary').forEach(m=>{const d=m.parentElement,b=docum
  b.innerHTML='<svg viewBox="0 0 20 22" width="20" height="22" aria-hidden="true"><path d="M3 11l7-7 7 7M3 19l7-7 7 7" fill="none" stroke="currentColor" stroke-width="3"/></svg>tutto';
  b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();chiudi(m)});m.append(b);
  m.addEventListener('click',e=>{e.preventDefault();const y=Math.max(ra(m).top,M+(fuori(d)?ALT:0));fermo(m,y,()=>{if(!d.open&&d.dataset.d)document.querySelectorAll(`details[data-d=${d.dataset.d}][open]`).forEach(x=>x.open=false);d.open=!d.open})})});
-// un link verso un argomento lo apre
-document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||a.dataset.go)return;const t=$(a.hash.slice(1));if(t&&/^(tema|ins)$/.test(t.className))t.querySelector('.arg').open=true},true);
-let rich=0;addEventListener('scroll',()=>{if(!rich)rich=requestAnimationFrame(()=>{rich=0;dove()})},{passive:true});
+// salti: ognuno ricorda il punto di partenza; "Torna a…" e il tasto indietro del telefono ci riportano lì
+const passi=[],IN=$('indietro');let meta=null;
+const punto=()=>{const el=[...document.querySelectorAll('#gg button,h2,h3,p,li,dt,figure,.bt,.lk,.pro,summary')].find(x=>x.checkVisibility()&&!(x.tagName=='SUMMARY'&&x.parentElement.open)&&!x.closest('details[open]>summary')&&ra(x).top>=M&&ra(x).top<innerHeight-20);return {el,y:el?ra(el).top:0,sy:scrollY}};
+const luogo=()=>{const h=qui===HO?'':qui.hash.slice(1),d=D.find(x=>x.id==h);return h==''?'Torna all’inizio':d?'Torna a '+d.g.toLowerCase():'Torna a “'+$(h).querySelector('h2').textContent+'”'};
+const registra=(o,h)=>{passi.push(o);const st={n:passi.length};try{if(history.scrollRestoration)history.scrollRestoration='manual';history.pushState(st,'',h||undefined)}catch{try{history.pushState(st,'')}catch{o.no=1}}};
+const nascondi=()=>{meta=null;IN.hidden=true};
+const mostra=(t,testo)=>{meta=t;IN.textContent=testo;IN.hidden=false};
+const vai=t=>t?t.scrollIntoView({behavior:'instant'}):scrollTo({top:0,behavior:'instant'});
+function salta(a){const t=$(a.hash.slice(1)),o=punto(),da0=qui,testo=t&&da0.hash==a.hash?'Torna al punto di prima':luogo(),g=t&&/^(tema|ins)$/.test(t.className)?t.querySelector('.arg'):null;
+ if(g&&!g.open){g.open=true;o.chiudi=g}
+ const y0=o.sy;via();nascondi();vai(t);dove();if(Math.abs(scrollY-y0)<4)return;registra(o,a.hash);if(!a.closest('.pn'))mostra(t||$('mappa'),testo)}
+function ripristina(o){via();nascondi();const de=document.documentElement;de.style.overflowAnchor='none';if(o.chiudi)o.chiudi.open=false;
+ const d=o.el&&o.el.closest('details');if(d&&!o.el.checkVisibility())apri(o.el.tagName=='SUMMARY'?fuori(d)||d:d);
+ if(o.el&&o.el.checkVisibility())scrollBy({top:ra(o.el).top-o.y,behavior:'instant'});else scrollTo({top:o.sy,behavior:'instant'});
+ if(o.fuoco)o.fuoco.focus({preventScroll:true});dove();setTimeout(()=>{de.style.overflowAnchor=''},300)}
+const indietro=()=>{const o=passi[passi.length-1];if(!o)return;if(o.no){passi.pop();ripristina(o)}else history.back()};
+IN.addEventListener('click',indietro);
+addEventListener('popstate',e=>{const n=(e.state&&e.state.n)||0;let o;while(passi.length>n)o=passi.pop();if(o)return ripristina(o);
+ const t=location.hash.length>1&&$(location.hash.slice(1));nascondi();if(t&&t.classList.contains('tema'))t.querySelector('.arg').open=true;vai(t)});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||a.dataset.go||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();salta(a)});
+// uscendo dalla sezione raggiunta, il tasto non serve più
+const resta=()=>{if(!meta)return;const q=ra(meta);if(q.bottom<M+20||q.top>innerHeight-20)nascondi()};
+let rich=0;addEventListener('scroll',()=>{if(!rich)rich=requestAnimationFrame(()=>{rich=0;dove();resta()})},{passive:true});
 voci.addEventListener('scroll',sfuma,{passive:true});new ResizeObserver(()=>{sfuma();dove()}).observe(voci);
 // una scheda aperta alla volta per giorno: accende il punto sul profilo e sulla mappa
 $('days').addEventListener('toggle',e=>{const t=e.target,id=t.dataset.d,i=+t.dataset.i;if(!id)return;
  if(t.open){att[id]=i;document.querySelectorAll(`details[data-d=${id}][open]`).forEach(x=>{if(x!==t)x.open=false})}else if(att[id]===i)delete att[id];
  draw(document.querySelector(`.pro svg[data-k=${id}]`));if(cur==id||t.open)sel(id)},true);
-document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();return ap(...g.dataset.go.split(','))}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();return ap(...g.dataset.go.split(','),!!g.closest('#map'))}
  const q=e.target.closest('[data-pt]'),w=e.target.closest('[data-pv]');
  if(w){segna(w,w.closest('details').querySelector('b').textContent);const [id,k,a,o]=w.dataset.pv.split(',');var_(id,k);L.circleMarker([a,o],{radius:11,color:'#fff',weight:3,fillColor:'#d3280f',fillOpacity:1}).addTo(alt);map.stop();map.setView([+a,+o],10.5,{animate:false});return}
  if(q){segna(q,q.closest('details').querySelector('b').textContent);const [id,i]=q.dataset.pt.split(','),p=D.find(d=>d.id==id).s[i];sel(id,1);map.setView([p[3],p[4]],11);return}
